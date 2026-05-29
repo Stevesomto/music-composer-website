@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="This is the official website of a Music Compouser, a Cellist, an Instructor, Music Lecturer - Micheal Chiedozie Uzomah">
+  <meta name="author" content="Micheal Chiedozie Uzomah">
+  <meta name="keywords" content="Cellist, Keyboardist, Organist, Violist, Music Composer, Catholic Choir Composer, Music Lecturer, UNN Music Lecturer, Musical Director - St. Peter's Chaplaincy, University of Nigeria Nsukka, Enugu State">
+  <meta name="robots" content="follow">
+  <title>Admin — Michael Uzomah Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/images/micheal_logo.jpeg" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ══════ LOGIN SCREEN ══════ -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <div class="login-logo">
+        <span class="login-cross">🎵</span>
+        <h1>Michael Uzomah</h1>
+        <p>Admin Portal</p>
+      </div>
+      <div class="login-form">
+        <label for="adminPass">Admin Password</label>
+        <input type="password" id="adminPass" placeholder="Enter password…" autocomplete="current-password" />
+        <p class="login-hint" id="loginError" style="display:none;">Incorrect password. Try again.</p>
+        <button class="btn-login" onclick="doLogin()">Sign In</button>
+        <p class="login-back"><a href="index.html">← Back to Website</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ ADMIN DASHBOARD ══════ -->
+  <div id="adminApp" class="admin-app" style="display:none;">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <span class="sidebar-cross">✝</span>
+        <span class="sidebar-name">MU Admin</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" onclick="showTab('compositions')" id="tab-compositions">
+          <span>♪</span> Compositions
+        </a>
+        <a class="sidebar-link" onclick="showTab('hero')" id="tab-hero">
+          <span>🖼</span> Hero Photo
+        </a>
+        <a class="sidebar-link" onclick="showTab('settings')" id="tab-settings">
+          <span>⚙</span> Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="sidebar-view-site">↗ View Site</a>
+        <button class="sidebar-logout" onclick="doLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main">
+
+      <!-- ── TAB: COMPOSITIONS ── -->
+      <div class="admin-tab active" id="tab-panel-compositions">
+        <div class="admin-header">
+          <div>
+            <h2>Compositions</h2>
+            <p>Add, edit, or remove compositions. They appear instantly on the website.</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+            <a href="index.html" target="_blank" class="btn-add" style="background:var(--navy);color:var(--gold-light);text-decoration:none;font-size:0.72rem;">↗ View Site</a>
+            <button class="btn-add" onclick="openAddModal()">+ Add New Composition</button>
+          </div>
+        </div>
+
+        <!-- HOW IT WORKS NOTICE -->
+        <div class="how-it-works-notice" id="howItWorks">
+          <div class="hiw-icon">💡</div>
+          <div class="hiw-text">
+            <strong>How it works:</strong> Compositions you add here are saved in this browser's storage and appear <strong>immediately</strong> on the website when visitors open it on <strong>the same device/browser</strong>.
+            <br/>For your site to work for <em>all visitors everywhere</em> (e.g. on Vercel), use the <strong>"Get HTML"</strong> button on each composition, copy the code, paste it into <code>index.html</code>, and push to GitHub.
+          </div>
+          <button onclick="document.getElementById('howItWorks').style.display='none'" style="background:none;border:none;cursor:pointer;color:var(--muted);font-size:1rem;flex-shrink:0;align-self:flex-start;">✕</button>
+        </div>
+
+        <!-- Existing compositions list -->
+        <div class="comp-admin-list" id="compAdminList">
+          <!-- populated by JS -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <p class="empty-icon">♪</p>
+          <h3>No compositions yet</h3>
+          <p>Click "Add New Composition" to add your first piece.</p>
+        </div>
+      </div>
+
+      <!-- ── TAB: HERO PHOTO ── -->
+      <div class="admin-tab" id="tab-panel-hero">
+        <div class="admin-header">
+          <div>
+            <h2>Hero Photo</h2>
+            <p>Upload the composer photo shown behind the name on the home page.</p>
+          </div>
+        </div>
+
+        <div class="hero-upload-panel">
+          <div class="hero-preview-wrap">
+            <img id="heroPreview" src="" alt="Hero preview" style="display:none;" />
+            <div class="hero-preview-placeholder" id="heroPreviewPlaceholder">
+              <span>📷</span>
+              <p>No photo uploaded yet</p>
+            </div>
+          </div>
+          <div class="hero-upload-info">
+            <h3>Composer Portrait Photo</h3>
+            <p>This photo appears as a full-background behind Michael's name on the hero section of the home page.</p>
+            <ul class="upload-tips">
+              <li>✔ Recommended: portrait orientation (tall)</li>
+              <li>✔ Minimum size: 1200 × 1600 px</li>
+              <li>✔ File format: JPG or PNG</li>
+              <li>✔ Save as: <code>images/composer-photo.jpg</code></li>
+            </ul>
+            <label class="upload-label" for="heroFileInput">
+              <span>📁 Choose Photo</span>
+              <input type="file" id="heroFileInput" accept="image/*" onchange="previewHeroPhoto(this)" />
+            </label>
+            <p class="upload-note" id="heroFileName"></p>
+            <div class="hero-instructions">
+              <h4>How to apply this photo on Vercel:</h4>
+              <ol>
+                <li>Download the photo you selected above using the button below</li>
+                <li>Rename the downloaded file to <strong>composer-photo.jpg</strong></li>
+                <li>Place it inside the <strong>images/</strong> folder of your project</li>
+                <li>Push the updated project to GitHub</li>
+                <li>Vercel will automatically redeploy with the new photo</li>
+              </ol>
+              <button class="btn-download-hero" id="btnDownloadHero" onclick="downloadHeroPhoto()" style="display:none;">
+                ⬇ Download Photo File
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TAB: SETTINGS ── -->
+      <div class="admin-tab" id="tab-panel-settings">
+        <div class="admin-header">
+          <div>
+            <h2>Settings</h2>
+            <p>Manage site settings and admin password.</p>
+          </div>
+        </div>
+
+        <div class="settings-panel">
+          <div class="settings-card">
+            <h3>Change Admin Password</h3>
+            <p>Choose a strong password that only you know.</p>
+            <div class="settings-form">
+              <label>New Password</label>
+              <input type="password" id="newPass" placeholder="Enter new password" />
+              <label>Confirm Password</label>
+              <input type="password" id="confirmPass" placeholder="Confirm new password" />
+              <button class="btn-save" onclick="changePassword()">Save Password</button>
+              <p class="settings-msg" id="passMsg"></p>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Hosting on Vercel</h3>
+            <p>This website works perfectly on <strong>Vercel</strong>. Here's how to deploy:</p>
+            <ol class="deploy-steps">
+              <li>Create a free account at <strong>github.com</strong></li>
+              <li>Create a new repository and upload your <code>uzomah-website/</code> folder</li>
+              <li>Create a free account at <strong>vercel.com</strong></li>
+              <li>Click <strong>"New Project"</strong> → import your GitHub repo</li>
+              <li>Click <strong>Deploy</strong> — your site goes live instantly</li>
+              <li>To update: push changes to GitHub → Vercel auto-redeploys</li>
+            </ol>
+            <p class="settings-note">Your site will be live at <strong>yourname.vercel.app</strong> (or a custom domain you connect).</p>
+          </div>
+
+          <div class="settings-card danger-card">
+            <h3>Clear All Compositions</h3>
+            <p>This will delete all compositions stored in the admin panel. The actual files are not deleted.</p>
+            <button class="btn-danger" onclick="confirmClearAll()">Clear All Data</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════════════
+       ADD / EDIT MODAL
+  ══════════════════════════ -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
+  <div class="modal" id="compModal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add New Composition</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="compForm" onsubmit="saveComposition(event)">
+
+        <input type="hidden" id="editIndex" value="" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Composition Title <span class="req">*</span></label>
+            <input type="text" id="fTitle" placeholder="e.g. Ave Maria" required />
+          </div>
+          <div class="form-group">
+            <label>Category <span class="req">*</span></label>
+            <select id="fCategory" required>
+              <option value="">— Select —</option>
+              <option value="mass">Mass Ordinary</option>
+              <option value="marian">Marian</option>
+              <option value="eucharistic">Eucharistic</option>
+              <option value="psalm">Psalm</option>
+              <option value="seasonal">Seasonal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Voice Parts</label>
+            <input type="text" id="fVoices" placeholder="e.g. SATB Choir · Organ" />
+          </div>
+          <div class="form-group">
+            <label>Duration</label>
+            <input type="text" id="fDuration" placeholder="e.g. ~5 min" />
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label>Introduction / Description <span class="req">*</span></label>
+          <textarea id="fDesc" rows="4" placeholder="Describe the composition — what it is, what occasion it suits, its musical character…" required></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label>Second Paragraph (optional)</label>
+          <textarea id="fDesc2" rows="3" placeholder="Additional detail — story behind it, dedication, how it's been received…"></textarea>
+        </div>
+
+        <div class="form-section-title">Files</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Audio File (MP3)</label>
+            <div class="file-input-wrap">
+              <label class="file-btn" for="fAudio">📁 Choose MP3</label>
+              <input type="file" id="fAudio" accept="audio/mpeg,audio/*" onchange="handleFileSelect(this,'fAudioName','fAudioPreview')" />
+              <span class="file-name" id="fAudioName">No file chosen</span>
+            </div>
+            <audio id="fAudioPreview" controls class="file-preview-audio" style="display:none;"></audio>
+            <p class="file-hint">Or paste a URL: <input type="text" id="fAudioUrl" placeholder="https://… or audio/filename.mp3" class="url-input" /></p>
+          </div>
+          <div class="form-group">
+            <label>PDF Score</label>
+            <div class="file-input-wrap">
+              <label class="file-btn" for="fPdf">📁 Choose PDF</label>
+              <input type="file" id="fPdf" accept="application/pdf" onchange="handleFileSelect(this,'fPdfName','fPdfPreview')" />
+              <span class="file-name" id="fPdfName">No file chosen</span>
+            </div>
+            <p class="file-name" id="fPdfPreview" style="color:var(--gold-dark);font-size:0.8rem;"></p>
+            <p class="file-hint">Or paste a URL: <input type="text" id="fPdfUrl" placeholder="https://… or scores/filename.pdf" class="url-input" /></p>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label>Featured Image (shown on right of composition)</label>
+          <div class="file-input-wrap">
+            <label class="file-btn" for="fImage">📁 Choose Image</label>
+            <input type="file" id="fImage" accept="image/*" onchange="handleImageSelect(this)" />
+            <span class="file-name" id="fImageName">No file chosen</span>
+          </div>
+          <div class="image-preview-wrap" id="imagePreviewWrap" style="display:none;">
+            <img id="fImagePreview" src="" alt="Preview" />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-save-comp">Save Composition</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════ EXPORT MODAL ══════ -->
+  <div class="modal-backdrop" id="exportBackdrop" onclick="closeExport()" style="display:none;"></div>
+  <div class="modal" id="exportModal" style="display:none;">
+    <div class="modal-header">
+      <h3>Export HTML Block</h3>
+      <button class="modal-close" onclick="closeExport()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="margin-bottom:1rem;font-size:0.88rem;color:#5a4e35;">Copy the HTML below and paste it into the <code>#compsGrid</code> section of your <strong>index.html</strong> file to publish this composition on the site.</p>
+      <textarea id="exportCode" rows="18" style="width:100%;font-family:monospace;font-size:0.78rem;padding:1rem;border:1px solid #e0dac8;background:#faf7f0;color:#1a1208;resize:vertical;"></textarea>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeExport()">Close</button>
+        <button class="btn-save-comp" onclick="copyExportCode()">📋 Copy to Clipboard</button>
+      </div>
+      <p class="settings-msg" id="copyMsg" style="margin-top:0.5rem;"></p>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

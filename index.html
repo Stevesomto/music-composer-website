@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="This is the official website of a Music Compouser, a Cellist, an Instructor, Music Lecturer - Micheal Chiedozie Uzomah">
+  <meta name="author" content="Micheal Chiedozie Uzomah">
+  <meta name="keywords" content="Cellist, Keyboardist, Organist, Violist, Music Composer, Catholic Choir Composer, Music Lecturer, UNN Music Lecturer, Musical Director - St. Peter's Chaplaincy, University of Nigeria Nsukka, Enugu State">
+  <meta name="robots" content="follow">
+  <title>Michael C. Uzomah — Music Composer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/images/micheal_logo.jpeg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════ NAVIGATION ══════════ -->
+  <nav id="navbar">
+    <a class="nav-brand" onclick="showPage('home')">
+      Michael C. Uzomah
+      <span> Music Composer</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+      <li><a onclick="showPage('compositions')" id="nav-compositions">Compositions</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a href="mailto:michael@uzomahmusic.org" class="nav-contact-btn">Contact</a></li>
+    <li><a href="admin.html" class="nav-admin-btn" title="Admin Panel">⚙ Admin</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       HOME PAGE
+  ══════════════════════════════════════ -->
+  <div class="page active" id="page-home">
+
+    <!-- HERO -->
+    <section class="hero">
+
+      <!-- Full-screen dark navy background -->
+      <div class="hero-bg"></div>
+
+      <!-- LEFT: Text content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">Music Composer</div>
+        <h1>Michael C.<br /><em>Uzomah</em></h1>
+        <p class="hero-subtitle">Crafting music for the Glory of God</p>
+        <blockquote class="hero-quote">
+          "Sing to the Lord a new song; sing to the Lord, all the earth."
+          <cite>— Psalm 96:1</cite>
+        </blockquote>
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="showPage('compositions')">Browse Compositions</button>
+          <button class="btn btn-outline" onclick="showPage('about')">About the Composer</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Composer photo frame -->
+      <div class="hero-photo-frame">
+       
+
+        <div class="hero-photo-inner">
+          <img
+            src="/images/mcheal uzomah.jpeg"
+            alt="Michael C. Uzomah — Music Composer"
+            id="heroPhoto"
+            class="hero-photo-img"
+            onerror="this.style.display='none'; document.getElementById('heroPh').style.display='flex';"
+          />
+          <!-- Placeholder shown when no photo exists -->
+          <div class="hero-ph-placeholder" id="heroPh">
+            <span class="ph-icon">📷</span>
+            <p class="ph-title">Composer Photo</p>
+            <p class="ph-label">Add photo:<br/><code>images/composer-photo.jpg</code></p>
+          </div>
+        </div>
+        <!-- Decorative gold corner accents -->
+        <span class="frame-corner frame-tl"></span>
+        <span class="frame-corner frame-tr"></span>
+        <span class="frame-corner frame-bl"></span>
+        <span class="frame-corner frame-br"></span>
+      </div>
+
+      <!-- <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-line"></div>
+        Scroll
+      </div> -->
+    </section>
+
+    <!-- FEATURES STRIP -->
+    <div class="features-strip">
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">♪</div>
+          <h3>Sacred Compositions</h3>
+          <p>Original compositions for Mass, Africa Compositions, and liturgical celebrations rooted in the Catholic tradition.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⬇</div>
+          <h3>PDF Scores/Staff/Solfa</h3>
+          <p>Download sheet music in PDF format — freely available for choirs, musicians, and parishes worldwide.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">▶</div>
+          <h3>Audio/Studio Recordings</h3>
+          <p>Listen to or download high-quality recordings to guide rehearsals and performances.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">✝</div>
+          <h3>For God's Glory</h3>
+          <p>All works are offered freely to the Church, for the beauty of worship and the praise of God Most High.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LATEST WORKS -->
+    <section class="section latest-section">
+      <div class="section-inner">
+        <p class="section-tag">Featured Works</p>
+        <h2 class="section-title">Recent Compositions</h2>
+        <p class="section-lead">A selection of Michael's most beloved sacred works — available as sheet music and audio recordings.</p>
+
+        <!-- Featured works loaded dynamically from storage by main.js -->
+        <div class="works-grid" id="featuredWorksGrid">
+          <!-- Populated by JS from the same localStorage as admin -->
+        </div>
+
+        <div id="noFeaturedMsg" style="display:none;text-align:center;padding:2rem;background:#fff;border:1px dashed var(--cream-dark);margin-top:2rem;">
+          <p style="color:var(--text-muted);font-size:0.88rem;">No compositions added yet. 
+            <!-- <a href="admin.html" style="color:var(--gold-dark);font-weight:700;">Add compositions in the Admin Panel →</a> -->
+          </p>
+        </div>
+
+
+        <div class="ornament" aria-hidden="true">✝</div>
+        <div class="text-center">
+          <button class="btn btn-gold" onclick="showPage('compositions')">View All Compositions</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© <span class="footer-yr"></span> <span class="gold-text">Michael Uzomah</span> —  Music Composer &nbsp;|&nbsp; Ad Majorem Dei Gloriam</p>
+      <br>
+      <p>Built and Developed by <a style="color: rgb(238, 222, 222);" target="_blank" href="https://stephen-somtochukwu.vercel.app/">Stephen Somtochukwu</a></p>
+    </footer>
+  </div>
+
+
+
+
+
+
+  <!-- ══════════════════════════════════════
+       COMPOSITIONS PAGE
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-compositions">
+
+    <div class="page-header">
+      <div class="page-header-tag">Catalogue</div>
+      <h1>Compositions</h1>
+      <p>Sheet music and recordings — freely given for the praise of God</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-btn active" onclick="filterComps(this,'all')">All Works</button>
+      <button class="filter-btn" onclick="filterComps(this,'mass')">Mass Ordinary</button>
+      <button class="filter-btn" onclick="filterComps(this,'marian')">Marian</button>
+      <button class="filter-btn" onclick="filterComps(this,'eucharistic')">Eucharistic</button>
+      <button class="filter-btn" onclick="filterComps(this,'psalm')">Psalm</button>
+      <button class="filter-btn" onclick="filterComps(this,'seasonal')">Seasonal</button>
+    </div>
+
+    <div class="compositions-section">
+      <!-- Compositions are loaded dynamically from storage by main.js -->
+      <div class="comp-list" id="compsGrid">
+        <!-- Empty state shown when no compositions exist yet -->
+        <div class="no-comps-msg" id="noCompsMsg" style="display:none;">
+          <div style="text-align:center;padding:5rem 2rem;background:#fff;border:1px dashed var(--cream-dark);">
+            <p style="font-size:3rem;opacity:0.2;margin-bottom:1rem;">♪</p>
+            <h3 style="font-family:'Cinzel',serif;color:var(--navy);font-size:1rem;letter-spacing:0.05em;margin-bottom:0.5rem;">No compositions yet</h3>
+            <!-- <p style="color:var(--text-muted);font-size:0.88rem;">Go to the <a href="admin.html" style="color:var(--gold-dark);font-weight:700;">Admin Panel</a> to add your first composition.</p> -->
+          </div>
+        </div>
+
+        <!--
+        ══════════════════════════════════════════════════════════════
+        HOW TO ADD A COMPOSITION — copy one block below and fill in:
+
+        data-cat  →  mass | marian | eucharistic | psalm | seasonal
+        [TITLE]   →  real composition title
+        [CATEGORY]→  display label e.g. "Mass Ordinary", "Marian"
+        [INTRO]   →  1 sentence intro like "Introduction of [Title]"
+        [DESC]    →  2–3 sentences about the piece
+        img src   →  path to a cover/thumbnail image  e.g. images/comp1.jpg
+        audio src →  path to the mp3  e.g. audio/comp1.mp3
+        pdf href  →  path to the pdf  e.g. scores/comp1.pdf
+        audio dl href → same as audio src
+        ══════════════════════════════════════════════════════════════
+        -->
+
+
+      </div><!-- /.comp-list -->
+    </div>
+
+    <footer>
+      <p>© <span class="footer-yr"></span> <span class="gold-text">Michael Uzomah</span> —  Music Composer &nbsp;|&nbsp; Ad Majorem Dei Gloriam</p>
+      <br>
+      <p>Built and Developed by <a style="color: rgb(238, 222, 222);" target="_blank" href="https://stephen-somtochukwu.vercel.app/">Stephen Somtochukwu</a></p>
+    </footer>
+  </div>
+
+
+
+
+  <!-- ══════════════════════════════════════
+       ABOUT PAGE
+  ══════════════════════════════════════ -->
+  <div class="page" id="page-about">
+
+    <div class="about-hero">
+      <div class="about-hero-text">
+        <p class="section-tag">The Composer</p>
+        <h2 class="about-name">Michael C.<br />Uzomah</h2>
+
+        <!-- ════════════════════════════════════════
+             EDIT: Replace the paragraph below with
+             a short introduction about Michael.
+             Who is he? Where is he from? What drives him?
+             ════════════════════════════════════════ -->
+        <p> Michael Chiedozie Uzomah is a Cellist, an Instructor, Music Lecturer, Catholic Choir Composer, 
+          Music Lecturer - Department of Music, University of Nigeria, Nsukka Enugu State, 
+          Musical Director - St. Peter's Chaplaincy, University of Nigeria Nsukka, Enugu State"</p>
+        <br />
+        <p> He believes that everyone has a voice to sing to God.</p>
+      </div>
+
+      <div class="about-hero-img">
+        <!--
+          ════════════════════════════════════════
+          COMPOSER PHOTO (About Page)
+          ─────────────────────────────────────────
+          Replace the src below with Michael's photo.
+          Example: src="images/michael-portrait.jpg"
+          Recommended: portrait, min 800×1000px
+          ════════════════════════════════════════
+        -->
+        <img
+          src="/images/mcheal uzomah.jpeg"
+          alt="Michael Uzomah"
+          class="about-photo"
+          onerror="this.style.display='none'; document.querySelector('.avatar-placeholder').style.display='flex';"
+        />
+        <div class="avatar-placeholder" style="display:none;">
+          <span class="avatar-initials">MU</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-body">
+      <div class="about-grid">
+
+        <div class="about-block">
+          <!-- ════════════════════════════════════════
+               EDIT: Replace the text below with
+               Michael's actual musical philosophy /
+               approach to composing sacred music.
+               ════════════════════════════════════════ -->
+          <h3>Musical Philosophy</h3>
+          <p>[Describe Michael's approach to sacred music — what influences him, what tradition he draws from, and what he hopes his music achieves in worship.]</p>
+          <p>[You may add a second paragraph here with more detail.]</p>
+        </div>
+
+        <div class="about-block">
+          <!-- ════════════════════════════════════════
+               EDIT: Replace with Michael's real
+               educational background and training.
+               ════════════════════════════════════════ -->
+          <h3>Background &amp; Training</h3>
+          <p>[Write about Michael's musical education, formal training, and any institutions he studied at.]</p>
+          <p>[Mention any roles he has held — choirmaster, music director, workshop leader, etc.]</p>
+        </div>
+
+      </div>
+
+      <div class="ornament" aria-hidden="true">✝</div>
+
+      <!-- ════════════════════════════════════════
+           TIMELINE — Edit each item below.
+           Add or remove <div class="timeline-item">
+           blocks as needed.
+           Replace YEAR, TITLE, and DESCRIPTION
+           with real information from Michael.
+           ════════════════════════════════════════ -->
+      <div class="timeline">
+        <h3 class="timeline-title">Journey &amp; Milestones</h3>
+
+        <div class="timeline-item">
+          <div class="timeline-year">[YEAR]</div>
+          <div class="timeline-content">
+            <h4>[Milestone title — e.g. "Born in [City], Nigeria"]</h4>
+            <p>[Brief description of this milestone in Michael's life or career.]</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">[YEAR]</div>
+          <div class="timeline-content">
+            <h4>[Milestone title — e.g. "Began formal music studies"]</h4>
+            <p>[Brief description.]</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">[YEAR]</div>
+          <div class="timeline-content">
+            <h4>[Milestone title — e.g. "First composition performed at Mass"]</h4>
+            <p>[Brief description.]</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">[YEAR]</div>
+          <div class="timeline-content">
+            <h4>[Milestone title — e.g. "Appointed as choirmaster / music director"]</h4>
+            <p>[Brief description.]</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-year">[YEAR]</div>
+          <div class="timeline-content">
+            <h4>[Milestone title — e.g. "Published first collection of compositions"]</h4>
+            <p>[Brief description.]</p>
+          </div>
+        </div>
+
+        <!-- Add more timeline items here if needed -->
+
+      </div>
+
+      <div class="ornament" aria-hidden="true">✝</div>
+
+      <!-- ════════════════════════════════════════
+           EDIT: Replace the quote below with a
+           real quote from Michael Uzomah about
+           his music, faith, or mission.
+           ════════════════════════════════════════ -->
+      <div class="composer-quote-block">
+        <h3 class="about-block-title">A Word from Michael</h3>
+        <blockquote class="composer-quote">
+          "Everyone has a voice to sing to God."
+        </blockquote>
+        <p class="quote-attr">— Michael C. Uzomah</p>
+      </div>
+
+    </div>
+
+    <div class="contact-band">
+      <h2>Get in Touch</h2>
+      <p>For commissions, workshop invitations, or general enquiries</p>
+      <div class="contact-links">
+        
+        <a class="btn btn-gold" href="mailto:your@email.com">✉ Email Michael</a>
+        <button class="btn btn-outline" onclick="showPage('compositions')">Browse Compositions</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>© <span class="footer-yr"></span> <span class="gold-text">Michael Uzomah</span> —  Music Composer &nbsp;|&nbsp; Ad Majorem Dei Gloriam</p>
+      <br>
+      <p>Built and Developed by <a style="color: rgb(238, 222, 222);" target="_blank" href="https://stephen-somtochukwu.vercel.app/">Stephen Somtochukwu</a></p>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
